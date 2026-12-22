@@ -1,39 +1,21 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
-
 export const metadata: Metadata = {
-  title: 'Linux Hardening Guide',
-  description:
-    'A comprehensive reference for hardening Linux distributions including RHEL, Ubuntu, Debian, Arch and more. Copy-paste ready commands, configurations, and verification steps.',
-  keywords: ['linux', 'hardening', 'security', 'sysctl', 'ssh', 'selinux', 'apparmor', 'auditd'],
+  title: { default: 'Linux Hardening Guide', template: '%s | Linux Hardening Guide' },
+  description: 'Security checks for Ubuntu, Debian, RHEL, Rocky, AlmaLinux, Oracle Linux, Fedora and Arch. Each one says what it can break, how to see that it worked and how to undo it.',
 };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const theme = `try{const t=localStorage.getItem('lhg-theme');if(t)document.documentElement.dataset.theme=t}catch{}`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body className="min-h-full flex flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: theme }} /></head>
+      <body>{children}</body>
     </html>
   );
 }
